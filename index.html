@@ -138,27 +138,64 @@ kbd{font:600 14px/1.5 'Kanit',sans-serif;padding:2px 11px;border:1.5px solid var
  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
 }}
 </script>
-\n<!-- Mobile controls layer -->
-<style id="mobile-controls-style">:root{--mobile-accent:#2be39a;}
+<!-- Mobile controls layer -->
+<style id="mobile-controls-style">
+:root{--mobile-accent:#2be39a;}
 #mobile-controls{display:none}
-@media (pointer:coarse),(max-width:800px),(orientation:landscape) and (max-height:800px){
-  #mobile-controls{display:block;position:fixed;inset:0;z-index:9999;pointer-events:none;font-family:inherit;--mc-bg:rgba(9,8,18,.72);--mc-border:color-mix(in srgb,var(--mobile-accent) 72%,white 28%);--mc-glow:color-mix(in srgb,var(--mobile-accent) 24%,transparent);}
-  #mobile-controls .mc-pad{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));width:154px;height:154px;pointer-events:auto;touch-action:none;}
-  #mobile-controls button{position:absolute;display:grid;place-items:center;width:52px;height:52px;border:2px solid var(--mc-border);border-radius:16px;background:var(--mc-bg);box-shadow:0 5px 0 rgba(0,0,0,.28),0 0 18px var(--mc-glow);color:#fff;font:800 21px/1 inherit;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;}
-  #mobile-controls button:active,#mobile-controls button.mc-held{transform:translateY(3px) scale(.96);background:color-mix(in srgb,var(--mobile-accent) 35%,#111 65%);}
-  #mobile-controls .up{left:51px;top:0}.left{left:0;top:51px}.down{left:51px;top:102px}.right{left:102px;top:51px}
-  #mobile-controls .mc-actions{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:170px;height:170px;pointer-events:none;}
-  #mobile-controls .mc-actions button{pointer-events:auto;width:58px;height:58px;border-radius:50%;font-size:14px;letter-spacing:.02em;}
-  #mobile-controls .mc-primary{right:0;bottom:48px;background:color-mix(in srgb,var(--mobile-accent) 48%,#15121d 52%);font-size:20px!important}
-  #mobile-controls .mc-secondary{right:74px;bottom:0}.mc-util{right:74px;bottom:96px}.mc-dash{right:0;bottom:0}
-  #mobile-controls .mc-look{position:absolute;inset:0;pointer-events:none;touch-action:none;z-index:0;}
-  #mobile-controls .mc-label{position:absolute;left:50%;bottom:max(5px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:4px 10px;border-radius:99px;background:rgba(0,0,0,.45);color:#fff9;font-size:11px;white-space:nowrap;pointer-events:none}
-  #mobile-start{position:absolute;left:50%;top:max(64px,calc(env(safe-area-inset-top) + 46px));transform:translateX(-50%);padding:10px 20px;border:2px solid var(--mc-border);border-radius:99px;background:var(--mc-bg);color:#fff;font:800 15px/1 inherit;box-shadow:0 4px 0 #0006;pointer-events:auto;}
-  @media (orientation:landscape) and (max-height:520px){#mobile-controls .mc-pad{transform:scale(.8);transform-origin:left bottom}#mobile-controls .mc-actions{transform:scale(.8);transform-origin:right bottom}#mobile-start{top:calc(env(safe-area-inset-top) + 10px)}}
+#mobile-rotate{display:none}
+#skills .sk{pointer-events:auto;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#skills .sk:active .dia,#skills .sk.mc-held .dia{transform:rotate(45deg) scale(.92);border-color:#fff;box-shadow:0 0 18px var(--gold)}
+@media (pointer:coarse),(max-width:900px),(orientation:landscape) and (max-height:540px){
+  /* ขยับหลอดเลือดยักษ์ขึ้นมุมซ้ายบน ไม่ให้ปุ่มเดินด้านล่างบัง */
+  #yak{left:max(10px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));bottom:auto;gap:8px;align-items:center}
+  #face{display:none}
+  #yakBars{width:min(190px,28vw);padding-bottom:0}
+  #yakName{font-size:14px}
+  #hpTxt{font-size:12px}
+  #yak .bar{height:12px}
+  #rageBar{height:8px;margin-top:5px}
+  #rageLbl{font-size:11px;margin-top:2px}
+  /* บาร์บอสตรงกลางบน และตัวเลขความเสียหายขวาบน ไม่ให้ชนกัน */
+  #boss{top:max(8px,env(safe-area-inset-top));width:min(320px,36vw)}
+  #bossName{font-size:clamp(13px,2vw,19px)}
+  #bossRow .bar{height:12px}
+  .kn{width:24px;height:18px}
+  #warn{margin-top:6px;font-size:12px;padding:1px 10px}
+  #dmg{right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top))}
+  #dmg span{font-size:11px}
+  #dmg b{font-size:clamp(16px,2.2vw,22px)}
+  /* ใช้ปุ่มสกิลเดิมของเกมที่มุมขวาล่าง แตะได้ตรงๆ ไม่สร้างซ้ำ */
+  #skills{right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));gap:4px}
+  .sk{width:66px}
+  .dia{width:46px;height:46px;margin:6px auto 10px}
+  .sk p{font-size:11px;line-height:1.2}
+  .sk small{display:none}
+  /* หน้าเมนูไม่ล้นจอมือถือ */
+  .ov{overflow-y:auto}
+  #title .keys{display:none}
+  /* แสดงปุ่มเดินมือถือเฉพาะตอนเล่น (#hud.on) */
+  body.playing #mobile-controls{display:block;position:fixed;inset:0;z-index:20;pointer-events:none;font-family:inherit}
+  #mobile-controls .mc-pad{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));width:136px;height:136px;border-radius:50%;border:2px solid #2be39a88;background:radial-gradient(circle,#ffcf6b22 0 26%,rgba(20,7,38,.62) 27%);box-shadow:0 0 0 4px #2be39a22;pointer-events:auto;touch-action:none}
+  #mobile-controls .mc-pad button{position:absolute;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid #2be39a;background:rgba(41,94,85,.82);color:#b6ffdc;font:800 18px/1 inherit;box-shadow:0 3px 0 rgba(0,0,0,.35);touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none}
+  #mobile-controls .mc-pad button:active,#mobile-controls .mc-pad button.mc-held{transform:scale(.93);background:#2be39a;color:#0b1c15}
+  #mobile-controls .up{left:44px;top:4px}#mobile-controls .left{left:4px;top:44px}#mobile-controls .down{left:44px;bottom:4px}#mobile-controls .right{right:4px;top:44px}
+  /* ปุ่มล็อกเป้าเล็กๆ เหนือแถบสกิลเดิม (เพราะใน #skills ไม่มีปุ่มล็อกเป้า) */
+  #mc-lock{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:calc(max(10px,env(safe-area-inset-bottom)) + 98px);pointer-events:auto;padding:7px 14px;border-radius:99px;border:1.5px solid #ffcf6b;background:rgba(16,7,34,.78);color:#ffcf6b;font:700 13px/1.2 'Kanit',sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.45);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  #mc-lock.on{background:#ffcf6b;color:#140726}
+  @media (orientation:landscape) and (max-height:460px){
+    #mobile-controls .mc-pad{transform:scale(.85);transform-origin:left bottom}
+    #skills{transform:scale(.88);transform-origin:right bottom}
+    #mc-lock{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 86px)}
+  }
+}
+@media (orientation:portrait) and (pointer:coarse){
+  #mobile-rotate:not(.dismissed){position:fixed;inset:0;z-index:10001;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;background:rgba(9,7,18,.92);color:#fff;text-align:center;font-family:inherit}
+  #mobile-rotate .rotate-mark{width:68px;height:68px;border:3px solid #2be39a;border-radius:20px;display:grid;place-items:center;font-size:38px;color:#2be39a}
+  #mobile-rotate button{margin-top:6px;padding:8px 18px;border-radius:99px;border:1.5px solid #2be39a;background:rgba(43,227,154,.18);color:#b6ffdc;font:600 14px/1.3 inherit;cursor:pointer}
 }
 </style>
-<style id="mobile-theme-8">:root{--mobile-accent:#2be39a;}.mc-theme-kaiju button{border-radius:50%;border:2px solid #2be39a;background:radial-gradient(circle,#295e55,#110d25 70%);box-shadow:0 0 0 3px #ffcf6b44,0 0 18px #2be39a55;color:#b6ffdc}.mc-theme-kaiju .mc-primary{width:70px;height:70px;right:-6px;bottom:42px;background:#ff3f6c}</style><style id="mobile-landscape-style">#mobile-rotate{display:none}@media (orientation:portrait) and (pointer:coarse), (orientation:portrait) and (max-width:800px){#mobile-rotate{position:fixed;inset:0;z-index:10001;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,#2be39a 22%,#090712 78%),#05040b 70%);color:#fff;text-align:center;font-family:inherit}#mobile-rotate .rotate-mark{width:74px;height:74px;border:3px solid #2be39a;border-radius:22px;display:grid;place-items:center;font-size:42px;color:#2be39a;transform:rotate(-35deg);box-shadow:0 0 25px color-mix(in srgb,#2be39a 45%,transparent)}#mobile-rotate strong{font-size:clamp(20px,6vw,30px)}#mobile-rotate span{opacity:.75;font-size:14px}#mobile-controls{visibility:hidden!important;pointer-events:none!important}}@media (orientation:landscape) and (pointer:coarse){#mobile-rotate{display:none!important}}</style><style id="mobile-context-controls">@media (pointer:coarse),(max-width:800px),(orientation:landscape) and (max-height:800px){#mobile-controls .mc-pad{width:142px;height:142px;border-radius:50%;border:2px solid #2be39a;background:radial-gradient(circle,#ffcf6b33 0 26%,#140726 27%);box-shadow:0 0 0 5px #2be39a33}#mobile-controls .mc-pad button{width:46px;height:46px;border-radius:50%;background:#295e55;color:#b6ffdc;border-color:#2be39a}#mobile-controls .mc-actions{width:220px;height:220px}#mobile-controls .mc-actions button{border-radius:50%;background:#110d25;color:#b6ffdc;border-color:#2be39a}#mobile-controls .mc-primary{width:82px;height:82px;background:#ff3f6c;color:#fff;border-color:#ffcf6b}#mobile-controls .mc-label{color:#b6ffdc;background:#140726dd}}</style></head>
-<body><div id="mobile-rotate" role="status" aria-live="polite"><div class="rotate-mark">↻</div><strong>หมุนจอเป็นแนวนอน</strong><span>เกม 8 ออกแบบสำหรับการเล่นแบบ Landscape</span></div>
+</head>
+<body><div id="mobile-rotate" role="status" aria-live="polite"><div class="rotate-mark">↻</div><strong>แนะนำหมุนจอเป็นแนวนอน</strong><span>เพื่อมุมมองเต็มจอ</span><button type="button" onclick="this.parentElement.classList.add('dismissed')">เล่นแนวตั้งเลย</button></div>
 <canvas id="c" tabindex="0"></canvas>
 <div id="hurt"></div>
 <div class="hud" id="hud">
@@ -1764,6 +1801,41 @@ addEventListener('contextmenu', e => e.preventDefault());
 let hadLock = false; document.addEventListener('pointerlockchange', () => { const l = !!document.pointerLockElement; if (hadLock && !l && state === 'play') pause(true); hadLock = l; });
 document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'play') pause(true); });
 $('go').onclick = startGame; $('again').onclick = startGame; $('resume').onclick = () => pause(false);
+/* ใช้ปุ่มสกิลเดิมของเกม (#sk0-#sk3) แตะเล่นได้โดยตรงบนมือถือ ไม่ต้องสร้างปุ่มโจมตีซ้ำ */
+[['sk0', 'l'], ['sk1', 'r'], ['sk2', 'j'], ['sk3', 'q']].forEach(([id, act]) => {
+  const el = $(id); if (!el) return;
+  el.addEventListener('pointerdown', e => {
+    e.preventDefault(); e.stopPropagation();
+    el.classList.add('mc-held');
+    if (state === 'intro' && introT > .5) { introT = Math.max(introT, 4.2); return; }
+    if (state === 'play') tryAttack(act);
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => el.addEventListener(ev, () => el.classList.remove('mc-held')));
+});
+const mcLock = $('mc-lock');
+if (mcLock) mcLock.addEventListener('pointerdown', e => {
+  e.preventDefault(); e.stopPropagation();
+  if (state !== 'play') return;
+  cam.lock = !cam.lock;
+  mcLock.classList.toggle('on', cam.lock);
+});
+/* ลากจอด้วยนิ้วเพื่อหมุนมุมมองโดยไม่ไปลั่นโจมตี */
+let tLookId = null, tLx = 0, tLy = 0;
+canvas.addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'touch') return;
+  e.preventDefault();
+  if (state === 'intro' && introT > .5) { introT = Math.max(introT, 4.2); return; }
+  if (state !== 'play' || tLookId !== null) return;
+  tLookId = e.pointerId; tLx = e.clientX; tLy = e.clientY;
+});
+addEventListener('pointermove', e => {
+  if (e.pointerId !== tLookId || state !== 'play') return;
+  const dx = e.clientX - tLx, dy = e.clientY - tLy;
+  tLx = e.clientX; tLy = e.clientY;
+  inp.mdx += clamp(dx * 1.4, -160, 160);
+  inp.mdy += clamp(dy * 1.4, -160, 160);
+});
+['pointerup', 'pointercancel'].forEach(ev => addEventListener(ev, e => { if (e.pointerId === tLookId) tLookId = null; }));
 addEventListener('resize', resize);
 
 /* ============================================================
@@ -1780,6 +1852,8 @@ function step(real) {
   }
   flashL.intensity *= Math.exp(-7 * real); caKick = damp(caKick, 0, 7, real); grade.uniforms.uCA.value = caKick; cameraUpdate(state === 'pause' ? 0 : real); sky.position.copy(camera.position);
   const sc = state === 'title' ? player.pos : _c3.copy(player.pos).lerp(_v.set(NPt[8].x, 0, NPt[8].z), .35); sunLight.target.position.set(sc.x, 0, sc.z); sunLight.position.copy(sunLight.target.position).addScaledVector(SUNL, 300); music(); if (state !== 'title') hudUpdate(real);
+  document.body.classList.toggle('playing', state === 'play');
+  if (mcLock) mcLock.classList.toggle('on', cam.lock);
 }
 function render() { renderer.info.reset(); renderer.shadowMap.needsUpdate = lowQ < 2 || frame % 2 === 0; if (lowQ < 2 || frame % 2 === 0) renderMirror(); composer.render(); frame++; }
 /* ล็อก ~60 เฟรม/วินาทีให้ลงจังหวะกับรอบรีเฟรชจอ (จอ 180 Hz = วาด 1 เว้น 2) เฟรมจะนิ่งตรงกับวิดีโอ 60 fps และเหลือ GPU ให้โปรแกรมอัดหน้าจอ */
@@ -1799,12 +1873,16 @@ clearTimeout(window.__bootTimer); { const b = $('go'); b.disabled = false; b.tex
 if (location.hash === '#debug') window.KJ = { player, naga, cam, inp, step, render, startGame, beginPlay, tryAttack, damageNaga, hurtPlayer, coil, ambush, barrage, B, camera, scene, renderer, NPt, NH, T, bloom, YJ, get state() { return state; }, set state(v) { state = v; }, set introT(v) { introT = v; }, get dmg() { return damageTHB; }, get dpr() { return [DPR, lowQ]; }, get playT() { return playT; }, AU, balls, teles, hud, music, initAudio, sfx, composer, renderMirror, mirRT, sunLight, water, TYPES };
 requestAnimationFrame(t => { last = t; loop(t); });
 </script>
-\n<div id="mobile-controls" class="mc-theme-kaiju" aria-label="บอส · ปุ่มควบคุมมือถือ">
-  <div class="mc-look" aria-hidden="true"></div><div class="mc-pad" aria-label="โจมตี">
-   <button class="up" data-key="ArrowUp" aria-label="โจมตีขึ้น">▲</button><button class="left" data-key="ArrowLeft" aria-label="โจมตีซ้าย">◀</button><button class="down" data-key="ArrowDown" aria-label="โจมตีลง">▼</button><button class="right" data-key="ArrowRight" aria-label="โจมตีขวา">▶</button></div>
-  <div class="mc-actions" aria-label="บอส"><button class="mc-primary" data-key="Space" aria-label="โจมตี">โจมตี</button><button class="mc-secondary" data-key="KeyE" aria-label="สกิล">สกิล</button><button class="mc-util" data-key="KeyF" aria-label="ล็อกเป้า">ล็อกเป้า</button><button class="mc-dash" data-key="ShiftLeft" aria-label="หลบ">หลบ</button></div>
-  <button id="mobile-start" aria-label="เริ่มศึก">เริ่มศึก</button><div class="mc-label">บอส · ลากฉากเพื่อหมุนมุมมอง</div></div>
-<script>(()=>{const root=document.getElementById('mobile-controls');if(!root)return;const key=(code,down)=>window.dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',{code,key:code==='Space'?' ':undefined,bubbles:true,cancelable:true}));root.querySelectorAll('[data-key]').forEach(btn=>{let active=false;const down=e=>{e.preventDefault();if(active)return;active=true;btn.classList.add('mc-held');btn.setPointerCapture?.(e.pointerId);key(btn.dataset.key,true)};const up=e=>{if(!active)return;active=false;btn.classList.remove('mc-held');key(btn.dataset.key,false)};btn.addEventListener('pointerdown',down);['pointerup','pointercancel','pointerleave'].forEach(n=>btn.addEventListener(n,up))});const start=document.getElementById('mobile-start');start.addEventListener('click',()=>{const b=document.querySelector('#play:not([disabled]),#start:not([disabled]),#bStart:not([disabled]),#begin:not([disabled])');if(b){start.style.display='none';b.click()}else{key('Enter',true);setTimeout(()=>key('Enter',false),60)}});document.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.target.closest('#mobile-controls'))return;root._drag=true;root._lx=e.clientX;root._ly=e.clientY;document.querySelector('canvas')?.dispatchEvent(new MouseEvent('mousedown',{bubbles:true,clientX:e.clientX,clientY:e.clientY}))},{passive:true});document.addEventListener('pointermove',e=>{if(!root._drag||e.target.closest('#mobile-controls'))return;const dx=e.clientX-root._lx,dy=e.clientY-root._ly;root._lx=e.clientX;root._ly=e.clientY;if(dx||dy)window.dispatchEvent(new MouseEvent('mousemove',{bubbles:true,movementX:dx,movementY:dy,clientX:e.clientX,clientY:e.clientY}))},{passive:true});document.addEventListener('pointerup',e=>{if(!root._drag)return;root._drag=false;document.dispatchEvent(new MouseEvent('mouseup',{bubbles:true,clientX:e.clientX,clientY:e.clientY}))},{passive:true})})();</script>
+<div id="mobile-controls" aria-label="ปุ่มควบคุมมือถือ">
+  <div class="mc-pad" aria-label="เดิน">
+    <button type="button" class="up" data-key="KeyW" aria-label="เดินหน้า">▲</button>
+    <button type="button" class="left" data-key="KeyA" aria-label="ซ้าย">◀</button>
+    <button type="button" class="down" data-key="KeyS" aria-label="ถอยหลัง">▼</button>
+    <button type="button" class="right" data-key="KeyD" aria-label="ขวา">▶</button>
+  </div>
+  <button type="button" id="mc-lock" aria-label="ล็อกเป้าพญานาค">🎯 ล็อกเป้า</button>
+</div>
+<script>(()=>{const root=document.getElementById('mobile-controls');if(!root)return;const key=(code,down)=>window.dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',{code,bubbles:true,cancelable:true}));root.querySelectorAll('[data-key]').forEach(btn=>{let active=false;const down=e=>{e.preventDefault();e.stopPropagation();if(active)return;active=true;btn.classList.add('mc-held');btn.setPointerCapture?.(e.pointerId);key(btn.dataset.key,true)};const up=e=>{if(!active)return;active=false;btn.classList.remove('mc-held');key(btn.dataset.key,false)};btn.addEventListener('pointerdown',down);['pointerup','pointercancel','pointerleave'].forEach(n=>btn.addEventListener(n,up))});})();</script>
 </body>
 </html>
 
